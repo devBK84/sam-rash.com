@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
+import ReleaseSection from "@/components/ReleaseSection";
 import AboutSection from "@/components/AboutSection";
 import MusicSection from "@/components/MusicSection";
 import GigsSection from "@/components/GigsSection";
@@ -28,6 +29,7 @@ const Index = () => {
     <main className="min-h-screen bg-background">
       <Navigation />
       <HeroSection />
+      <ReleaseSection />
       <AboutSection />
       <MusicSection />
       {site.showGigs && <GigsSection />}

@@ -1,47 +1,76 @@
-import { Music, Globe, Disc3, Headphones } from "lucide-react";
-import { useLocale } from "@/lib/locale";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import portrait from "@/assets/portrait-about.jpg";
+import { release } from "@/lib/release";
+import { useLocale, useLocalizedPath } from "@/lib/locale";
+
+const content = {
+  de: {
+    label: "Über mich",
+    quote: ["Ein Tag ohne Musik", "ist ein verlorener Tag."],
+    bio: "In Hamburg geboren, mit jordanischen Wurzeln und früh der elektronischen Musik verfallen. Sein Sound bewegt sich zwischen Classic House, Techno und Organic House und bleibt offen für neue Klangwelten.",
+    timeline: [
+      { year: "2001", text: "Die ersten Jahre als DJ in Bars und Clubs" },
+      { year: "2023", text: "Orientalische Samples prägen die Sets" },
+      { year: "2026", text: `Der eigene Track „${release.title}“ erscheint` },
+    ],
+    more: "Die ganze Geschichte",
+    alt: "Porträt von SΛM RΛSH",
+    credit: "Foto: DomQuichotte",
+  },
+  en: {
+    label: "About",
+    quote: ["A day without music", "is a day wasted."],
+    bio: "Born in Hamburg with Jordanian roots and drawn to electronic music early on. His sound moves between classic house, techno and organic house, always open to something new.",
+    timeline: [
+      { year: "2001", text: "The first years as a DJ in bars and clubs" },
+      { year: "2023", text: "Orient samples start shaping the sets" },
+      { year: "2026", text: `His own track “${release.title}” is out` },
+    ],
+    more: "Read the full story",
+    alt: "Portrait of SΛM RΛSH",
+    credit: "Photo: DomQuichotte",
+  },
+} as const;
+
 const AboutSection = () => {
   const locale = useLocale();
-  const milestones = [{ icon: Disc3, title: "Hamburg", description: locale === "de" ? "Künstlerische Wurzeln" : "Creative roots" },
-    { icon: Globe, title: locale === "de" ? "Orientalische Samples" : "Orient Samples", description: locale === "de" ? "Neue Klangfarben seit 2023" : "New textures since 2023" },
-    { icon: Headphones, title: "House & Techno", description: locale === "de" ? "Treibende Sets" : "Driving sets" },
-    { icon: Music, title: "Organic House", description: locale === "de" ? "Offen für neue Sounds" : "Open to new sounds" }];
-  return <section id="about" className="section-padding bg-card">
-      <div className="container-custom">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center shadow-none">
-          {/* Text Content */}
-          <div className="space-y-6">
-            <p className="text-primary text-sm tracking-[0.2em] uppercase">{locale === "de" ? "Über mich" : "About"}</p>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-foreground">
-              {locale === "de" ? "Der Künstler hinter" : "The Artist Behind"}
-              <br />
-              <span className="text-primary text-glow">{locale === "de" ? "dem Sound" : "The Sound"}</span>
-            </h2>
-            <div className="space-y-4 text-foreground/70 leading-relaxed">
-              <p>
-                {locale === "de" ? "In Hamburg geboren und mit jordanischen Wurzeln, entdeckte er früh seine Leidenschaft für elektronische Musik. Seit 2001 legt er als DJ in Bars und Clubs auf." : "Born in Hamburg with Jordanian roots, he developed an early passion for electronic music. Active as a DJ since 2001, he has performed in various bars and clubs."}
-              </p>
-              <p>
-                {locale === "de" ? "Seit 2023 baut er orientalische Samples in seine Sets ein. Sein Sound bewegt sich zwischen Classic House, Techno und Organic House und bleibt offen für neue Klangwelten." : "Since 2023, he has incorporated Orient samples into his sets, giving his sound a distinct character. He moves between classic house, techno and organic house while exploring new sounds."}
-              </p>
-              <p>{locale === "de" ? "Sein Motto: „Ein Tag ohne Musik ist ein verlorener Tag.“" : 'His motto: “A day without music is a day wasted.”'}</p>
-            </div>
-          </div>
+  const path = useLocalizedPath();
+  const copy = content[locale];
 
-          {/* Milestones Grid */}
-          <div className="grid grid-cols-2 gap-4">
-            {milestones.map((milestone, index) => <div key={milestone.title} className="bg-secondary/50 border border-border rounded-lg p-6 hover:border-primary/50 hover:shadow-[0_0_20px_hsl(190_100%_50%/0.2)] transition-all duration-300 group" style={{
-            animationDelay: `${index * 0.1}s`
-          }}>
-                <milestone.icon className="w-8 h-8 text-primary mb-4 group-hover:animate-glow-pulse" />
-                <h3 className="font-display text-2xl md:text-3xl text-foreground mb-1">
-                  {milestone.title}
-                </h3>
-                <p className="text-muted-foreground text-sm">{milestone.description}</p>
-              </div>)}
-          </div>
+  return (
+    <section id="about" className="overflow-hidden border-b border-border bg-background">
+      <div className="container-custom grid lg:min-h-[52rem] lg:grid-cols-2">
+        <figure className="relative h-[30rem] sm:h-[38rem] lg:h-auto">
+          <img src={portrait} alt={copy.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_20%] brightness-150 grayscale lg:object-[85%_20%]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/20" />
+          <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,hsl(var(--background))_0%,transparent_18%,transparent_72%,hsl(var(--background))_100%)] lg:block" />
+          <figcaption className="absolute left-4 top-4 text-xs text-foreground/70 md:left-8 lg:bottom-8 lg:top-auto">{copy.credit}</figcaption>
+        </figure>
+
+        <div className="relative z-10 -mt-20 flex flex-col justify-center px-4 pb-16 md:px-8 lg:mt-0 lg:pl-0 lg:py-24">
+          <p className="mb-5 text-sm uppercase tracking-[0.2em] text-primary">{copy.label}</p>
+          <h2 className="font-display text-5xl leading-[0.95] text-foreground sm:text-7xl lg:text-[3.3rem] xl:text-[4.2rem]">
+            {copy.quote[0]} <span className="text-metallic lg:block">{copy.quote[1]}</span>
+          </h2>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-foreground/75">{copy.bio}</p>
+
+          <ol className="mt-10">
+            {copy.timeline.map((item) => (
+              <li key={item.year} className="group flex items-baseline gap-6 border-t border-border py-4 sm:gap-10">
+                <span className="w-20 shrink-0 font-display text-4xl text-foreground/45 transition-colors duration-300 group-hover:text-foreground sm:w-24 sm:text-5xl">{item.year}</span>
+                <span className="text-foreground/85">{item.text}</span>
+              </li>
+            ))}
+          </ol>
+
+          <Link to={path("/artist-profile")} className="mt-6 inline-flex items-center gap-2 self-start border-b border-primary/50 pb-1 text-sm font-semibold text-foreground transition-colors hover:border-foreground">
+            {copy.more} <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default AboutSection;

@@ -2,12 +2,13 @@ import { ArrowLeft, ArrowUpRight, Mail, Music2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
+import Logo from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import PressKitButton from "@/components/PressKitButton";
 import heroPhoto from "@/assets/hero-rooftop.webp";
 import { artistProfile } from "@/lib/artist-profile";
 import { useLocale, useLocalizedPath } from "@/lib/locale";
-import { site } from "@/lib/site";
+import { bookingMailto, site } from "@/lib/site";
 
 const ArtistProfile = () => {
   const locale = useLocale();
@@ -17,10 +18,10 @@ const ArtistProfile = () => {
   return <div className="min-h-screen bg-background text-foreground">
     <header className="border-b border-border bg-background/95">
       <div className="container-custom flex min-h-20 flex-wrap items-center justify-between gap-4 px-4 py-4 md:px-8">
-        <Link to={path("/")} className="font-display text-2xl tracking-wider text-primary text-glow">{site.brand}</Link>
+        <Link to={path("/")} className="shrink-0"><Logo /></Link>
         <div className="flex items-center gap-3">
           <LanguageSwitcher />
-          <Link to={path("/")} className="inline-flex items-center gap-2 text-sm text-foreground/75 hover:text-primary">
+          <Link to={path("/")} className="inline-flex items-center gap-2 text-sm text-foreground/75 hover:text-foreground">
             <ArrowLeft size={16} aria-hidden="true" />{locale === "de" ? "Zur Website" : "Back to site"}
           </Link>
         </div>
@@ -28,12 +29,11 @@ const ArtistProfile = () => {
     </header>
     <main>
       <section className="relative isolate overflow-hidden border-b border-border">
-        <img src={heroPhoto} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-        <div className="absolute inset-0 -z-10 bg-[#1c779f]/55 mix-blend-multiply" />
+        <img src={heroPhoto} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-center grayscale" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/85 to-background/40" />
         <div className="container-custom px-4 py-20 md:px-8 md:py-28">
           <p className="mb-5 text-sm uppercase tracking-[0.24em] text-primary">Artist Profile</p>
-          <h1 className="font-display text-7xl leading-none tracking-wide md:text-9xl">SΛM <span className="text-primary text-glow">RΛSH</span></h1>
+          <h1><Logo variant="wordmark-metallic" className="h-auto w-full max-w-[40rem] md:h-auto" /></h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">{copy.intro}</p>
           <div className="mt-8"><PressKitButton /></div>
         </div>
@@ -84,8 +84,8 @@ const ArtistProfile = () => {
           <p className="mt-5 max-w-2xl leading-relaxed text-foreground/70">{copy.pressText}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <PressKitButton />
-            <Button variant="neon-solid" size="lg" asChild>
-              <a href={`mailto:${site.bookingEmail}?subject=${encodeURIComponent(locale === "de" ? "Booking-Anfrage SΛM RΛSH" : "Booking inquiry SΛM RΛSH")}`}>
+            <Button variant="brand" size="lg" asChild>
+              <a href={bookingMailto(locale)}>
                 <Mail className="mr-2 h-5 w-5" aria-hidden="true" />{copy.booking}
               </a>
             </Button>

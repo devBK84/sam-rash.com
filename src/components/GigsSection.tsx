@@ -11,7 +11,7 @@ const GigsSection = () => {
             Events
           </p>
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-foreground">
-            Live <span className="text-primary text-glow">{locale === "de" ? "Auftritte" : "Shows"}</span>
+            Live <span className="text-metallic">{locale === "de" ? "Auftritte" : "Shows"}</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
             {locale === "de" ? "Für aktuelle Termine und Booking-Anfragen kontaktiere mich direkt." : "Get in touch for upcoming dates and booking inquiries."}
@@ -21,7 +21,7 @@ const GigsSection = () => {
         <div className="text-center">
           <a 
             href="#contact"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:shadow-[0_0_30px_hsl(190_100%_50%/0.4)] transition-all duration-300 font-medium"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg transition-all duration-300 font-medium"
           >
             <Calendar className="w-5 h-5" />
             {locale === "de" ? "Booking-Anfrage" : "Booking inquiry"}

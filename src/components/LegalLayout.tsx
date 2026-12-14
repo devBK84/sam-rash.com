@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 import { useLocale, useLocalizedPath } from "@/lib/locale";
+import Logo from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 type LegalLayoutProps = {
@@ -20,10 +21,8 @@ const LegalLayout = ({ eyebrow, title, intro, children }: LegalLayoutProps) => {
   <div className="min-h-screen bg-background text-foreground">
     <header className="border-b border-border bg-background/95">
       <div className="container-custom flex min-h-20 items-center justify-between gap-4 px-4 md:px-8">
-        <Link to={path("/")} className="font-display text-2xl tracking-wider text-primary text-glow">
-          {site.brand}
-        </Link>
-        <div className="flex items-center gap-3"><LanguageSwitcher /><Link to={path("/")} className="inline-flex items-center gap-2 text-sm text-foreground/75 transition-colors hover:text-primary"><ArrowLeft size={16} aria-hidden="true" /> {locale === "de" ? "Zur Website" : "Back to site"}</Link></div>
+        <Link to={path("/")} className="shrink-0"><Logo /></Link>
+        <div className="flex items-center gap-3"><LanguageSwitcher /><Link to={path("/")} className="inline-flex items-center gap-2 text-sm text-foreground/75 transition-colors hover:text-foreground"><ArrowLeft size={16} aria-hidden="true" /> {locale === "de" ? "Zur Website" : "Back to site"}</Link></div>
       </div>
     </header>
 
@@ -63,7 +62,7 @@ const LegalLayout = ({ eyebrow, title, intro, children }: LegalLayoutProps) => {
 };
 
 export const LegalCard = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="rounded-xl border border-border bg-card/70 p-6 shadow-[0_16px_60px_hsl(220_30%_2%/0.18)] md:p-8">
+  <section className="rounded-xl border border-border bg-card/70 p-6 shadow-[0_16px_60px_hsl(0_0%_0%/0.4)] md:p-8">
     <h2 className="mb-5 font-display text-3xl leading-tight text-foreground md:text-4xl">{title}</h2>
     <div className="space-y-4 text-sm leading-7 text-foreground/75 md:text-base">{children}</div>
   </section>

@@ -10,7 +10,7 @@ const PressKitButton = ({ compact = false }: { compact?: boolean }) => {
     : (locale === "de" ? "Pressekit auf Google Drive" : "Press kit on Google Drive");
 
   if (!site.pressKitUrl) {
-    return <Button variant="neon" size={compact ? "default" : "lg"} disabled>
+    return <Button variant="brand-outline" size={compact ? "default" : "lg"} disabled>
       <FolderOpen className="mr-2 h-4 w-4" aria-hidden="true" />
       {compact
         ? (locale === "de" ? "Pressekit · Link folgt" : "Press kit · Link coming soon")
@@ -18,7 +18,7 @@ const PressKitButton = ({ compact = false }: { compact?: boolean }) => {
     </Button>;
   }
 
-  return <Button variant="neon" size={compact ? "default" : "lg"} asChild>
+  return <Button variant="brand-outline" size={compact ? "default" : "lg"} asChild>
     <a href={site.pressKitUrl} target="_blank" rel="noopener noreferrer">
       <FolderOpen className="mr-2 h-4 w-4" aria-hidden="true" />
       {label}<ArrowUpRight className="ml-2 h-4 w-4" aria-hidden="true" />

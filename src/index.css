@@ -12,53 +12,48 @@
 
 @layer base {
   :root {
-    --background: 220 15% 5%;
-    --foreground: 210 20% 95%;
+    /* Logo-Paket: Schwarz #000000, Offwhite #F5F3ED, Silber #C0C0C6 */
+    --background: 0 0% 0%;
+    --foreground: 45 29% 95%;
 
-    --card: 220 15% 8%;
-    --card-foreground: 210 20% 95%;
+    --card: 240 5% 6%;
+    --card-foreground: 45 29% 95%;
 
-    --popover: 220 15% 8%;
-    --popover-foreground: 210 20% 95%;
+    --popover: 240 5% 6%;
+    --popover-foreground: 45 29% 95%;
 
-    --primary: 192 91.3978% 36.4706%;
-    --primary-foreground: 220 15% 5%;
+    --primary: 240 5% 76%;
+    --primary-foreground: 0 0% 0%;
 
-    --secondary: 220 15% 12%;
-    --secondary-foreground: 210 20% 95%;
+    --secondary: 240 4% 10%;
+    --secondary-foreground: 45 29% 95%;
 
-    --muted: 220 15% 15%;
-    --muted-foreground: 215 15% 55%;
+    --muted: 240 4% 13%;
+    --muted-foreground: 240 3% 62%;
 
-    --accent: 192 91.3978% 36.4706%;
-    --accent-foreground: 220 15% 5%;
+    --accent: 240 5% 76%;
+    --accent-foreground: 0 0% 0%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 45 29% 95%;
 
-    --border: 220 15% 18%;
-    --input: 220 15% 15%;
-    --ring: 190 100% 50%;
+    --border: 240 4% 18%;
+    --input: 240 4% 15%;
+    --ring: 45 29% 95%;
 
     --radius: 0.5rem;
 
-    /* Custom design tokens */
-    --neon-blue: 190 100% 50%;
-    --neon-glow: 0 0 20px hsl(190 100% 50% / 0.5), 0 0 40px hsl(190 100% 50% / 0.3);
-    --neon-glow-strong: 0 0 30px hsl(190 100% 50% / 0.7), 0 0 60px hsl(190 100% 50% / 0.4), 0 0 100px hsl(190 100% 50% / 0.2);
+    /* Metallic-Verlauf aus dem Logo-Paket */
+    --gradient-metallic: linear-gradient(165deg, #777981 0%, #e9eaee 35%, #a3a5ad 55%, #f1f1f3 80%, #85868d 100%);
 
-    --gradient-dark: linear-gradient(180deg, hsl(220 15% 5%) 0%, hsl(220 15% 8%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(220 15% 10%) 0%, hsl(220 15% 6%) 100%);
-    --gradient-neon: linear-gradient(135deg, hsl(190 100% 50%) 0%, hsl(200 100% 60%) 100%);
-
-    --sidebar-background: 220 15% 8%;
-    --sidebar-foreground: 210 20% 95%;
-    --sidebar-primary: 190 100% 50%;
-    --sidebar-primary-foreground: 220 15% 5%;
-    --sidebar-accent: 220 15% 15%;
-    --sidebar-accent-foreground: 210 20% 95%;
-    --sidebar-border: 220 15% 18%;
-    --sidebar-ring: 190 100% 50%;
+    --sidebar-background: 240 5% 6%;
+    --sidebar-foreground: 45 29% 95%;
+    --sidebar-primary: 240 5% 76%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 240 4% 13%;
+    --sidebar-accent-foreground: 45 29% 95%;
+    --sidebar-border: 240 4% 18%;
+    --sidebar-ring: 45 29% 95%;
   }
 }
 
@@ -88,32 +83,11 @@
 }
 
 @layer utilities {
-  .text-glow {
-    text-shadow: var(--neon-glow);
-  }
-
-  .text-glow-strong {
-    text-shadow: var(--neon-glow-strong);
-  }
-
-  .box-glow {
-    box-shadow: var(--neon-glow);
-  }
-
-  .box-glow-strong {
-    box-shadow: var(--neon-glow-strong);
-  }
-
-  .neon-border {
-    border: 1px solid hsl(var(--neon-blue));
-    box-shadow: var(--neon-glow);
-  }
-
-  .gradient-text {
-    background: var(--gradient-neon);
+  .text-metallic {
+    background: var(--gradient-metallic);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     background-clip: text;
+    color: transparent;
   }
 }
 

@@ -9,16 +9,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_20px_hsl(190_100%_50%/0.5)]",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        neon: "bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_30px_hsl(190_100%_50%/0.6)] transition-all duration-300",
-        "neon-solid": "bg-primary text-primary-foreground font-semibold hover:shadow-[0_0_40px_hsl(190_100%_50%/0.7)] hover:scale-105 transition-all duration-300",
-        hero: "bg-primary text-primary-foreground font-display text-lg tracking-wider hover:shadow-[0_0_40px_hsl(190_100%_50%/0.7)] hover:scale-105 transition-all duration-300",
-        "hero-outline": "bg-transparent border-2 border-foreground/30 text-foreground font-display text-lg tracking-wider hover:border-primary hover:text-primary hover:shadow-[0_0_20px_hsl(190_100%_50%/0.4)] transition-all duration-300",
+        "brand-outline": "bg-transparent border border-primary/70 text-foreground hover:bg-primary hover:text-primary-foreground",
+        brand: "bg-primary text-primary-foreground font-semibold hover:bg-foreground",
+        hero: "bg-primary text-primary-foreground font-display text-lg tracking-wider hover:bg-foreground",
+        "hero-outline": "bg-transparent border border-foreground/40 text-foreground font-display text-lg tracking-wider hover:border-foreground hover:bg-foreground/10",
       },
       size: {
         default: "h-10 px-4 py-2",

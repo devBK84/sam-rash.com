@@ -15,7 +15,7 @@ const LanguageSwitcher = ({ onSelect }: { onSelect?: () => void }) => {
           hrefLang={language}
           aria-current={locale === language ? "page" : undefined}
           onClick={onSelect}
-          className={`rounded-full px-2.5 py-1.5 transition-colors ${locale === language ? "bg-primary text-primary-foreground" : "text-foreground/70 hover:text-primary"}`}
+          className={`rounded-full px-2.5 py-1.5 transition-colors ${locale === language ? "bg-primary text-primary-foreground" : "text-foreground/70 hover:text-foreground"}`}
         >
           {language.toUpperCase()}
         </Link>

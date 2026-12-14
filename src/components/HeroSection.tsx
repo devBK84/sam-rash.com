@@ -1,16 +1,18 @@
 import { Button } from "@/components/ui/button";
-import { Play, Calendar } from "lucide-react";
+import { ArrowDown, Play, Calendar } from "lucide-react";
 import heroBg from "@/assets/hero-rooftop.webp";
+import Logo from "@/components/Logo";
 import { useLocale } from "@/lib/locale";
+import { release } from "@/lib/release";
+import { bookingMailto } from "@/lib/site";
 const HeroSection = () => {
   const locale = useLocale();
   return <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
-      <div className="absolute inset-0 bg-cover bg-right md:bg-center bg-no-repeat" style={{
+      <div className="absolute inset-0 bg-cover bg-right md:bg-center bg-no-repeat grayscale" style={{
       backgroundImage: `url(${heroBg})`
     }}>
-        <div className="absolute inset-0 bg-[#1c779f]/60 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-[#071d31]/35 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/45 to-background" />
       </div>
 
       {/* Content */}
@@ -18,18 +20,23 @@ const HeroSection = () => {
         <div className="animate-fade-in" style={{
         animationDelay: "0.2s"
       }}>
-          <p className="text-sm md:text-base tracking-[0.3em] uppercase mb-4 text-glow text-foreground/90">
+          <a href="#release" className="mb-8 inline-flex max-w-full items-center gap-3 rounded-full border border-primary/50 bg-background/70 py-1.5 pl-1.5 pr-4 text-sm text-foreground backdrop-blur-sm transition-colors hover:border-foreground">
+            <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground">{locale === "de" ? "Neu" : "New"}</span>
+            <span className="font-semibold">{release.title}</span>
+            <ArrowDown size={16} aria-hidden="true" />
+          </a>
+          <p className="text-sm md:text-base tracking-[0.3em] uppercase mb-6 text-foreground/90">
             {locale === "de" ? "Künstler für elektronische Musik" : "Electronic Music Artist"}
           </p>
         </div>
 
-        <h1 className="font-display text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-foreground mb-6 animate-fade-in" style={{
+        <h1 className="mb-8 animate-fade-in" style={{
         animationDelay: "0.4s"
-      }}>SΛM RΛSH<br />
-          <span className="text-glow-strong text-[#6db6c5]"></span>
+      }}>
+          <Logo variant="wordmark-metallic" className="mx-auto h-auto w-full max-w-[52rem] md:h-auto" />
         </h1>
 
-        <p className="text-lg md:text-xl text-foreground/70 mb-10 max-w-xl mx-auto animate-fade-in" style={{
+        <p className="text-lg md:text-xl text-foreground/85 mb-10 max-w-xl mx-auto animate-fade-in" style={{
         animationDelay: "0.6s"
       }}>
           {locale === "de" ? "Elektronische Vibes. Globale Energie." : "Electronic Vibes. Global Energy."}
@@ -39,7 +46,7 @@ const HeroSection = () => {
         animationDelay: "0.8s"
       }}>
           <Button variant="hero" size="xl" asChild>
-            <a href="#contact">
+            <a href={bookingMailto(locale)}>
               <Calendar className="mr-2" />
               {locale === "de" ? "Sam buchen" : "Book Sam"}
             </a>

@@ -10,22 +10,25 @@ const galleryImages = [
     id: 1,
     url: gallery1,
     alt: "Studio Session",
+    position: "50% 28%",
   },
   {
     id: 2,
     url: gallery2,
     alt: "Artist Portrait",
+    position: "center",
   },
   {
     id: 3,
     url: gallery3,
     alt: "Behind the Decks",
+    position: "center",
   },
 ];
 
 const GallerySection = () => {
   const locale = useLocale();
-  const imageAlt = locale === "de" ? ["Studioaufnahme", "Künstlerporträt", "Hinter den Decks"] : ["Studio session", "Artist portrait", "Behind the decks"];
+  const imageAlt = locale === "de" ? ["SΛM RΛSH beim Auflegen im Studio", "Künstlerporträt", "Hinter den Decks"] : ["SΛM RΛSH playing a studio session", "Artist portrait", "Behind the decks"];
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
 
   const openLightbox = (index: number) => setSelectedImage(index);
@@ -53,7 +56,7 @@ const GallerySection = () => {
             {locale === "de" ? "Galerie" : "Gallery"}
           </p>
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-foreground">
-            {locale === "de" ? "Hinter den " : "Behind The "}<span className="text-primary text-glow">{locale === "de" ? "Kulissen" : "Scenes"}</span>
+            {locale === "de" ? "Hinter den " : "Behind The "}<span className="text-metallic">{locale === "de" ? "Kulissen" : "Scenes"}</span>
           </h2>
         </div>
 
@@ -68,13 +71,14 @@ const GallerySection = () => {
               <img
                 src={image.url}
                 alt={imageAlt[index]}
+                style={{ objectPosition: image.position }}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                 <span className="text-foreground font-display text-lg">{locale === "de" ? "Ansehen" : "View"}</span>
               </div>
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border-2 border-primary rounded-lg shadow-[0_0_20px_hsl(190_100%_50%/0.4)]" />
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border-2 border-primary rounded-lg" />
             </button>
           ))}
         </div>
@@ -86,7 +90,7 @@ const GallerySection = () => {
             onClick={closeLightbox}
           >
             <button
-              className="absolute top-4 right-4 text-foreground/80 hover:text-primary p-2 transition-colors"
+              className="absolute top-4 right-4 text-foreground/80 hover:text-foreground p-2 transition-colors"
               aria-label={locale === "de" ? "Bild schließen" : "Close image"}
               onClick={closeLightbox}
             >
@@ -94,7 +98,7 @@ const GallerySection = () => {
             </button>
 
             <button
-              className="absolute left-4 text-foreground/80 hover:text-primary p-2 transition-colors"
+              className="absolute left-4 text-foreground/80 hover:text-foreground p-2 transition-colors"
               aria-label={locale === "de" ? "Vorheriges Bild" : "Previous image"}
               onClick={(e) => {
                 e.stopPropagation();
@@ -107,12 +111,12 @@ const GallerySection = () => {
             <img
               src={galleryImages[selectedImage].url}
               alt={imageAlt[selectedImage]}
-              className="max-w-full max-h-[80vh] object-contain rounded-lg neon-border"
+              className="max-w-full max-h-[80vh] object-contain rounded-lg border border-primary/60"
               onClick={(e) => e.stopPropagation()}
             />
 
             <button
-              className="absolute right-4 text-foreground/80 hover:text-primary p-2 transition-colors"
+              className="absolute right-4 text-foreground/80 hover:text-foreground p-2 transition-colors"
               aria-label={locale === "de" ? "Nächstes Bild" : "Next image"}
               onClick={(e) => {
                 e.stopPropagation();

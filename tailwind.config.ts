@@ -48,7 +48,6 @@ export default {
   				DEFAULT: 'hsl(var(--card))',
   				foreground: 'hsl(var(--card-foreground))'
   			},
-  			neon: 'hsl(var(--neon-blue))',
   			sidebar: {
   				DEFAULT: 'hsl(var(--sidebar-background))',
   				foreground: 'hsl(var(--sidebar-foreground))',
@@ -147,22 +146,6 @@ export default {
   					transform: 'translateX(0)'
   				}
   			},
-  			'glow-pulse': {
-  				'0%, 100%': {
-  					boxShadow: '0 0 20px hsl(190 100% 50% / 0.5)'
-  				},
-  				'50%': {
-  					boxShadow: '0 0 40px hsl(190 100% 50% / 0.8)'
-  				}
-  			},
-  			'text-glow-pulse': {
-  				'0%, 100%': {
-  					textShadow: '0 0 20px hsl(190 100% 50% / 0.5)'
-  				},
-  				'50%': {
-  					textShadow: '0 0 40px hsl(190 100% 50% / 0.8)'
-  				}
-  			},
   			'float': {
   				'0%, 100%': {
   					transform: 'translateY(0)'
@@ -188,8 +171,6 @@ export default {
   			'fade-in': 'fade-in 0.6s ease-out forwards',
   			'fade-in-left': 'fade-in-left 0.6s ease-out forwards',
   			'fade-in-right': 'fade-in-right 0.6s ease-out forwards',
-  			'glow-pulse': 'glow-pulse 2s ease-in-out infinite',
-  			'text-glow-pulse': 'text-glow-pulse 2s ease-in-out infinite',
   			'float': 'float 3s ease-in-out infinite',
   			'scale-in': 'scale-in 0.4s ease-out forwards'
   		}
