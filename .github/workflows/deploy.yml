@@ -25,10 +25,13 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
       - name: Build
         run: npm run build
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:

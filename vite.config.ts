@@ -4,7 +4,8 @@ import path from "path";
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: process.env.GITHUB_ACTIONS === "true" ? "/sam-rash.com/" : "/",
+  // Vom Deploy-Workflow gesetzt: "/sam-rash.com" unter github.io, leer mit eigener Domain.
+  base: `${process.env.PAGES_BASE_PATH ?? ""}/`,
   server: {
     host: "127.0.0.1",
     port: 8080,

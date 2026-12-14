@@ -45,4 +45,4 @@ Der Build liegt anschließend im Ordner `dist/`. Die Lint-Prüfung hat derzeit n
 - `src/assets/` und `public/`: Bilder und öffentliche Dateien
 - `src/index.css`: globale Gestaltung
 
-Das Git-Remote `origin` zeigt auf [samrash-hamburg/sam-rash.com](https://github.com/samrash-hamburg/sam-rash.com). Ein Push auf `main` startet den bestehenden GitHub-Pages-Workflow in `.github/workflows/deploy.yml`.
+Das Git-Remote `origin` zeigt auf [devBK84/sam-rash.com](https://github.com/devBK84/sam-rash.com). Ein Push auf `main` startet den bestehenden GitHub-Pages-Workflow in `.github/workflows/deploy.yml`. Den Basispfad übernimmt der Workflow aus den Pages-Einstellungen: `/sam-rash.com/` unter github.io, `/` mit eigener Domain. Nach einer Änderung der Domain den Workflow einmal neu starten.

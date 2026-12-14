@@ -54,7 +54,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter basename={import.meta.env.BASE_URL === "/sam-rash.com/" ? "/sam-rash.com" : undefined}>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <DocumentLanguage />
         <ScrollOnRouteChange />
         <Routes>
